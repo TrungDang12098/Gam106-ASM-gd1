@@ -1,0 +1,40 @@
+﻿@model IEnumerable<AssignmentGD1.Models.Item>
+
+@{
+    ViewData["Title"] = "Quản trị Item";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">Danh sách Vật phẩm (Admin)</h2>
+
+    <p>
+        <button class="btn btn-success">Thêm món mới </button>
+    </p>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Tên vật phẩm</th>
+                <th>Loại</th>
+                <th>Giá trị (XP)</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ItemID</td>
+                    <td>@item.ItemName</td>
+                    <td>@item.ItemType</td>
+                    <td>@item.Value</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm">Sửa</button>
+                        <button class="btn btn-danger btn-sm">Xóa</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
