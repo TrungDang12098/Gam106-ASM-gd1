@@ -2,6 +2,7 @@
 using AssignmentGD1.Data;
 using Swashbuckle.AspNetCore.Swagger;
 using Swashbuckle.AspNetCore.SwaggerUI;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,20 @@ builder.Services.AddDbContext<MinecraftDbContext>(options =>
 // Thêm dịch vụ cho Controllers (đủ cho cả API và Views)
 builder.Services.AddControllersWithViews();
 
+
+
+
+// --- BẮT ĐẦU ĐOẠN CẦN THÊM ---
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Access/Login"; // Đường dẫn nếu chưa đăng nhập
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
+    });
+// --- KẾT THÚC ĐOẠN CẦN THÊM ---
+
+builder.Services.AddEndpointsApiExplorer();
+// ... code cũ ...
 // Thêm dịch vụ Swagger/OpenAPI (Rất hữu ích để kiểm tra API)
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -47,6 +62,9 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+// --- BẮT ĐẦU ĐOẠN CẦN THÊM ---
+app.UseAuthentication(); // Phải đặt TRƯỚC UseAuthorization
 
 app.UseAuthorization();
 

@@ -30,8 +30,8 @@
                     <td>@item.ItemType</td>
                     <td>@item.Value</td>
                     <td>
-                        <button class="btn btn-warning btn-sm">Sửa</button>
-                        <button class="btn btn-danger btn-sm">Xóa</button>
+                        <a asp-action="Edit" asp-route-id="@item.ItemID" class="btn btn-warning btn-sm">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.ItemID" class="btn btn-danger btn-sm">Xóa</a>
                     </td>
                 </tr>
             }
